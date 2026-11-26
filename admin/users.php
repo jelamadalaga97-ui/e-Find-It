@@ -426,16 +426,10 @@ include __DIR__ . '/../includes/header.php';
                              <?php endif; ?>
                          </td>
                          <td><?= e(formatDateTime($user['created_at'] ?? '')) ?></td>
-                          <td class="text-end">
-                              <?php if (!$isAdmin && !$isCurrentUser): ?>
-                                  <div class="d-flex justify-content-end gap-2">
-                                     <button type="button" class="btn btn-sm btn-outline-secondary edit-user-btn"
-                                         data-user-id="<?= e($user['id']) ?>"
-                                         data-bs-toggle="modal"
-                                         data-bs-target="#editTeacherModal">
-                                         <i class="bi bi-pencil"></i> Edit
-                                     </button>
-                                     <button type="button" class="btn btn-sm btn-outline-warning reset-password-btn"
+<td class="text-end">
+                               <?php if (!$isAdmin && !$isCurrentUser): ?>
+                                   <div class="d-flex justify-content-end gap-2">
+                                      <button type="button" class="btn btn-sm btn-outline-warning reset-password-btn"
                                          data-user-id="<?= e($user['id']) ?>"
                                          data-username="<?= e($user['username']) ?>"
                                          data-bs-toggle="modal"
