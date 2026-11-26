@@ -1,0 +1,13 @@
+{
+  "name": "efindit/teacher-report-management-system",
+  "description": "Teacher report management system with secure self-service password reset support.",
+  "type": "project",
+  "require": {
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "autoload": {
+    "classmap": [
+      "classes/"
+    ]
+  }
+}

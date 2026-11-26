@@ -1,0 +1,344 @@
+/* =====================================================
+   SIDEBAR STYLES - Clean & Professional
+   No colored borders, just subtle background indicators
+   ===================================================== */
+
+.sidebar {
+    width: var(--sidebar-width, 240px);
+    background: var(--sidebar-bg, #123B73);
+    position: fixed;
+    top: var(--header-height, 64px);
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 90;
+    padding: 12px 0;
+    transition: transform var(--transition-base, 0.25s ease-in-out);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    background: rgba(15, 23, 42, 0.32);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity var(--transition-base, 0.25s ease-in-out);
+}
+
+.sidebar-overlay.show {
+    display: block;
+    opacity: 1;
+}
+
+/* ── Sidebar Links ── */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    margin: 2px 8px;
+    font-size: 14px;
+    line-height: 1.3;
+    text-decoration: none;
+    color: rgba(255, 255, 255, .70);
+    background: transparent;
+    border-radius: 6px;
+    transition: background .2s ease, color .2s ease;
+}
+
+.sidebar a .sidebar-icon {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+/* ── Hover State - walang galaw, background lang ── */
+.sidebar a:hover {
+    background: var(--sidebar-hover-bg, #203F6B);
+    color: #ffffff;
+}
+
+/* ── Active State - background lang ang indicator ── */
+.sidebar a.active {
+    background: var(--sidebar-active-bg,#123B73);
+    color: #ffffff;
+    font-weight: 600;
+    border-left: none;
+}
+
+/* =====================================================
+   COLLAPSIBLE GROUPS (parent menu + submenu)
+   Used by roles whose menu items declare `children`.
+   Roles without children are completely unaffected.
+   ===================================================== */
+
+.sidebar-group {
+    display: block;
+}
+
+/* Parent row — styled to match .sidebar a exactly so a group header and a
+   plain link are visually indistinguishable apart from the caret. */
+.sidebar-group-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: calc(100% - 16px);
+    padding: 8px 18px;
+    margin: 2px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: left;
+    color: rgba(255, 255, 255, .70);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.sidebar-group-toggle .sidebar-icon {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+.sidebar-group-toggle:hover {
+    background: var(--sidebar-hover-bg, #203F6B);
+    color: #ffffff;
+}
+
+/* Caret pushed to the far right, rotates when the group opens */
+.sidebar-caret {
+    margin-left: auto;
+    font-size: 10px;
+    opacity: .6;
+    transition: transform .2s ease;
+}
+
+.sidebar-group.open > .sidebar-group-toggle {
+    color: #ffffff;
+}
+
+.sidebar-group.open > .sidebar-group-toggle .sidebar-caret {
+    transform: rotate(180deg);
+}
+
+/* ── Submenu ── */
+.sidebar-submenu {
+    display: none;
+    padding: 2px 0 6px;
+}
+
+.sidebar-group.open > .sidebar-submenu {
+    display: block;
+}
+
+/* Children are indented and slightly smaller, with a guide rail so the
+   hierarchy reads at a glance. */
+.sidebar-submenu a {
+    padding: 7px 18px 7px 30px;
+    margin: 1px 8px 1px 26px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .60);
+    border-left: 2px solid rgba(255, 255, 255, .12);
+    border-radius: 0 6px 6px 0;
+}
+
+.sidebar-submenu a:hover {
+    background: var(--sidebar-hover-bg, #203F6B);
+    border-left-color: rgba(255, 255, 255, .30);
+    color: #ffffff;
+}
+
+.sidebar-submenu a.active {
+    background: var(--sidebar-active-bg, #294F80);
+    border-left-color: #ffffff;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ── Sidebar Sections ── */
+.sidebar-section {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .75);
+    margin: 14px 0 4px;
+    padding: 0 18px;
+}
+
+/* ── Sidebar Profile (top of drawer) ── */
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px 12px;
+    background: var(--sidebar-bg, #123B73);
+}
+
+.sidebar-profile-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: #334155;
+}
+
+/* Text-based initials avatar (Facebook-style fallback when no image) */
+.sidebar-profile-avatar.avatar-text {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    box-sizing: border-box;
+    font-size: 18px;
+}
+
+.sidebar-profile-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sidebar-profile-name {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-profile-role {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .8rem;
+    text-transform: capitalize;
+}
+
+/* On desktop the header already shows the profile; hide the sidebar one */
+@media (min-width: 1200px) {
+    .sidebar-profile {
+        display: none;
+    }
+}
+
+/* ── Sidebar Overlay (Mobile) ── */
+/* Drawer overlay is rendered in the shared header partial. */
+
+/* ── Responsive drawer sidebar ── */
+@media (max-width: 1199px) {
+    :root {
+        --sidebar-drawer-width: min(90vw, 400px);
+    }
+
+    .sidebar {
+        width: var(--sidebar-drawer-width);
+        transform: translateX(-100%);
+        top: 0;
+        height: 100dvh;
+        background: var(--sidebar-bg, #123B73);
+        box-shadow: 4px 0 24px rgba(15, 23, 42, 0.18);
+        z-index: 1001;
+        -webkit-overflow-scrolling: touch;
+        overflow-x: hidden;
+        /* Keep the profile aligned beneath the fixed header. */
+        padding-top: 0;
+    }
+
+    /* Offset the top profile so it clears the hamburger on the left */
+    .sidebar-profile {
+        padding-left: 60px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* X close button inside the mobile drawer sidebar */
+    .sidebar-close {
+        position: absolute;
+        top: var(--header-height, 64px);
+        left: 14px;
+        z-index: 1003;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background var(--transition-base, 0.2s ease);
+    }
+
+    .sidebar-close:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-close i {
+        line-height: 1;
+    }
+
+    /* Hamburger must stay above sidebar */
+    .menu-toggle {
+        position: relative;
+        z-index: 1002;
+    }
+
+    .sidebar a {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .sidebar-group-toggle {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    /* Slightly larger touch targets for submenu items on tablet/mobile */
+    .sidebar-submenu a {
+        padding: 9px 18px 9px 30px;
+        font-size: 13px;
+    }
+
+    .sidebar-section {
+        padding: 0 18px;
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .sidebar {
+        transform: translateX(0) !important;
+    }
+
+    .sidebar-overlay {
+        display: none !important;
+    }
+
+    .sidebar-close {
+        display: none !important;
+    }
+
+    body.sidebar-open .page-wrapper {
+        transform: none !important;
+    }
+}
